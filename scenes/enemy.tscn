@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cyoeof0slvi8i"]
+
+[ext_resource type="Script" uid="uid://bdq3sgfs0j5un" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="PackedScene" uid="uid://bopvuqlhu5dyx" path="res://scenes/bullet.tscn" id="2_4ra3w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5uy6h"]
+radius = 14.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1486245750 groups=["enemies"]]
+script = ExtResource("1_md0e3")
+bullet_scene = ExtResource("2_4ra3w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1387464033]
+shape = SubResource("CircleShape2D_5uy6h")
+
+[node name="Body" type="Node2D" parent="." unique_id=1334854027]
+
+[node name="Hull" type="Polygon2D" parent="Body" unique_id=1393932947]
+color = Color(1, 0.33, 0.4, 1)
+polygon = PackedVector2Array(14, 0, 0, 10, -14, 0, 0, -10)

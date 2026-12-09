@@ -1,0 +1,32 @@
+# Auto detect text files and perform LF normalization
+* text=auto eol=lf
+
+# Godot script files
+*.gd text diff=gdscript
+
+# Godot scene and resource files
+*.tscn text
+*.tres text
+*.tres.uid text
+
+# Configuration files
+*.cfg text
+*.import text
+
+# Documentation
+*.md text diff=markdown
+
+# Binary files - Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+
+# Binary files - Audio
+*.mp3 binary
+
+# Binary files - Fonts
+*.ttf binary
+
+# Custom diff for Godot scene and resource files
+*.tscn diff=tscn
+*.tres diff=tres

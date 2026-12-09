@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bopvuqlhu5dyx"]
+
+[ext_resource type="Script" uid="uid://b15fahoan7xb1" path="res://scripts/bullet.gd" id="1_mkf8s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y25gk"]
+radius = 4.0
+
+[node name="Bullet" type="Area2D" unique_id=1631013718]
+collision_layer = 0
+script = ExtResource("1_mkf8s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=966534199]
+shape = SubResource("CircleShape2D_y25gk")
+
+[node name="Hull" type="Polygon2D" parent="." unique_id=965758081]
+color = Color(1, 0.92, 0.45, 1)
+polygon = PackedVector2Array(8, 0, -5, 4, -5, -4)
