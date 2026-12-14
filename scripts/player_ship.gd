@@ -24,7 +24,7 @@ extends RigidBody2D
 @onready var turret: AutoTurret = $AutoTurret
 
 ## 机头朝向（弧度）
-var facing: float = 0.0
+var facing: float = 90.0
 var _is_dead: bool = false
 
 

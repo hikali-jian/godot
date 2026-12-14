@@ -1,0 +1,55 @@
+{
+  "current_level": 1,
+  "levels": [
+	{
+	  "id": 1,
+	  "name": "第一关：边境遭遇",
+	  "total_time": 60,
+	  "warn_time": 15,
+	  "wave_interval": 20,
+	  "enemies_per_wave": 5,
+	  "spawn_area": {
+		"x": -800,
+		"y": -500,
+		"width": 1600,
+		"height": 1000
+	  },
+	  "enemy": {
+		"scene": "res://scenes/enemy.tscn",
+		"max_hp": 30,
+		"wander_speed": 50,
+		"chase_speed": 95,
+		"detection_radius": 260,
+		"attack_range": 170,
+		"fire_rate": 1.2,
+		"bullet_speed": 275,
+		"bullet_damage": 6
+	  }
+	},
+	{
+	  "id": 2,
+	  "name": "第二关：增援来袭（示例）",
+	  "total_time": 90,
+	  "warn_time": 20,
+	  "wave_interval": 8,
+	  "enemies_per_wave": 30,
+	  "spawn_area": {
+		"x": -800,
+		"y": -500,
+		"width": 1600,
+		"height": 1000
+	  },
+	  "enemy": {
+		"scene": "res://scenes/enemy.tscn",
+		"max_hp": 60,
+		"wander_speed": 60,
+		"chase_speed": 110,
+		"detection_radius": 300,
+		"attack_range": 190,
+		"fire_rate": 1,
+		"bullet_speed": 300,
+		"bullet_damage": 8
+	  }
+	}
+  ]
+}

@@ -1,15 +1,10 @@
 [gd_scene format=3 uid="uid://q3d6bmwyndna"]
 
 [ext_resource type="Script" uid="uid://chr7tkqtvjmgh" path="res://scripts/background.gd" id="1_o6xl0"]
-[ext_resource type="Script" uid="uid://dpg3ulixr1qq5" path="res://scripts/player_ship.gd" id="1_tefeu"]
-[ext_resource type="Resource" path="res://resources/player_stats.tres" id="2_o6xl0"]
-[ext_resource type="Script" uid="uid://b5bbpup0e7sla" path="res://scripts/auto_turret.gd" id="3_tipki"]
-[ext_resource type="PackedScene" uid="uid://bopvuqlhu5dyx" path="res://scenes/bullet.tscn" id="4_85g3d"]
 [ext_resource type="PackedScene" uid="uid://cyoeof0slvi8i" path="res://scenes/enemy.tscn" id="5_choun"]
 [ext_resource type="Script" uid="uid://8h42qhc0hdqa" path="res://scripts/hud.gd" id="6_ya4ey"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_eb6dy"]
-radius = 14.0
+[ext_resource type="PackedScene" uid="uid://bpp8s5neua0uq" path="res://scenes/player.tscn" id="7_player"]
+[ext_resource type="Script" uid="uid://om4ujerr2mga" path="res://scripts/wave_director.gd" id="8_tipki"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trceg"]
 content_margin_left = 2.0
@@ -45,29 +40,7 @@ corner_detail = 6
 [node name="Background" type="Node2D" parent="." unique_id=629698290]
 script = ExtResource("1_o6xl0")
 
-[node name="PlayerShip" type="RigidBody2D" parent="." unique_id=765992123]
-script = ExtResource("1_tefeu")
-stats = ExtResource("2_o6xl0")
-
-[node name="ShipVisual" type="Node2D" parent="PlayerShip" unique_id=1265842926]
-
-[node name="Hull" type="Polygon2D" parent="PlayerShip/ShipVisual" unique_id=377075559]
-color = Color(0.35, 0.85, 1, 1)
-polygon = PackedVector2Array(20, 0, -12, 10, -6, 0, -12, -10)
-
-[node name="Muzzle" type="Marker2D" parent="PlayerShip/ShipVisual" unique_id=1459124845]
-position = Vector2(24, 0)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerShip" unique_id=1491400770]
-shape = SubResource("CircleShape2D_eb6dy")
-
-[node name="AutoTurret" type="Node2D" parent="PlayerShip" unique_id=1598830190]
-script = ExtResource("3_tipki")
-bullet_scene = ExtResource("4_85g3d")
-
-[node name="Camera2D" type="Camera2D" parent="PlayerShip" unique_id=1703948404]
-position_smoothing_enabled = true
-position_smoothing_speed = 6.0
+[node name="PlayerShip" parent="." unique_id=449408266 instance=ExtResource("7_player")]
 
 [node name="Enemies" type="Node2D" parent="." unique_id=2065179611]
 
@@ -95,3 +68,7 @@ offset_bottom = 46.0
 theme_override_styles/background = SubResource("StyleBoxFlat_trceg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_a8y0u")
 show_percentage = false
+
+[node name="GameDirector" type="Node2D" parent="." unique_id=642193251]
+script = ExtResource("8_tipki")
+enemy_scene = ExtResource("5_choun")

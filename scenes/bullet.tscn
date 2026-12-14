@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bopvuqlhu5dyx"]
+[gd_scene load_steps=3 format=3 uid="uid://bopvuqlhu5dyx"]
 
 [ext_resource type="Script" uid="uid://b15fahoan7xb1" path="res://scripts/bullet.gd" id="1_mkf8s"]
 

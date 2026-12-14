@@ -7,7 +7,7 @@ extends Node2D
 
 @export_group("世界边界")
 ## 可玩区域尺寸（以原点为中心）
-@export var world_size: Vector2 = Vector2(1600.0, 1000.0)
+@export var world_size: Vector2 = Vector2(1900.0, 1200.0)
 ## 边界墙厚度（墙内侧面正好贴在 world_size 边缘上）
 @export var wall_thickness: float = 60.0
 ## 是否生成物理边界墙

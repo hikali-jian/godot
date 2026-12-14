@@ -4,6 +4,9 @@
 ## - ATTACK：停止移动，朝玩家发射子弹（速度 = 玩家子弹的 55%）
 ## 切换：进入 detection_radius → CHASE；进入 attack_range → ATTACK；
 ##       离开检测范围 → WANDER
+## 敌人属性（血量/速度/射速等）优先从外部配置读取：
+##   res://resources/levels/level_config.json（经 LevelConfig autoload）
+## 配置缺失时沿用下方检查器默认值。字段说明见 docs/关卡配置说明.md。
 class_name Enemy
 extends CharacterBody2D
 
@@ -34,12 +37,32 @@ var _bullet_pool: ObjectPool = null
 
 
 func _ready() -> void:
+	_apply_level_config()
 	hp = max_hp
 	add_to_group("enemies")
 	_wander_dir = Vector2.from_angle(randf() * TAU)
 	_wander_timer = randf_range(1.0, 3.0)
 	if bullet_scene != null and get_tree().current_scene != null:
 		_bullet_pool = ObjectPool.new(bullet_scene, 8, get_tree().current_scene)
+
+
+## 从 LevelConfig autoload 读取敌人属性覆盖（每关可在 JSON 里配置）。
+## 未注册 autoload 或 enemy 段缺失时保持场景检查器默认值。
+func _apply_level_config() -> void:
+	var cfg := get_node_or_null("/root/LevelConfig")
+	if cfg == null:
+		return
+	var ec: Dictionary = cfg.enemy_config()
+	if ec.is_empty():
+		return
+	max_hp = int(ec.get("max_hp", max_hp))
+	wander_speed = float(ec.get("wander_speed", wander_speed))
+	chase_speed = float(ec.get("chase_speed", chase_speed))
+	detection_radius = float(ec.get("detection_radius", detection_radius))
+	attack_range = float(ec.get("attack_range", attack_range))
+	fire_rate = float(ec.get("fire_rate", fire_rate))
+	bullet_speed = float(ec.get("bullet_speed", bullet_speed))
+	bullet_damage = float(ec.get("bullet_damage", bullet_damage))
 
 
 func is_alive() -> bool:

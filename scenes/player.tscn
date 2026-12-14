@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://bpp8s5neua0uq"]
+
+[ext_resource type="Script" uid="uid://dpg3ulixr1qq5" path="res://scripts/player_ship.gd" id="1_player"]
+[ext_resource type="Resource" path="res://resources/player_stats.tres" id="2_stats"]
+[ext_resource type="Texture2D" uid="uid://l0gtn6f6le8w" path="res://assets/art/player/player_ship.png" id="3_tex"]
+[ext_resource type="Script" uid="uid://b5bbpup0e7sla" path="res://scripts/auto_turret.gd" id="4_turret"]
+[ext_resource type="PackedScene" uid="uid://bopvuqlhu5dyx" path="res://scenes/bullet.tscn" id="5_bullet"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 14.0
+
+[node name="PlayerShip" type="RigidBody2D" unique_id=1421805638]
+script = ExtResource("1_player")
+stats = ExtResource("2_stats")
+
+[node name="ShipVisual" type="Node2D" parent="." unique_id=1203492037]
+
+[node name="Sprite2D" type="Sprite2D" parent="ShipVisual" unique_id=1936689823]
+texture = ExtResource("3_tex")
+
+[node name="Hull" type="Polygon2D" parent="ShipVisual" unique_id=1038267350]
+visible = false
+color = Color(0.35, 0.85, 1, 1)
+polygon = PackedVector2Array(20, 0, -12, 10, -6, 0, -12, -10)
+
+[node name="Muzzle" type="Marker2D" parent="ShipVisual" unique_id=181644819]
+position = Vector2(24, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=943248284]
+visible = false
+shape = SubResource("CircleShape2D_player")
+
+[node name="AutoTurret" type="Node2D" parent="." unique_id=182956220]
+script = ExtResource("4_turret")
+bullet_scene = ExtResource("5_bullet")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2115816785]
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
